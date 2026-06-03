@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5" />
+<meta name="theme-color" content="#f6f2ea" />
+<meta name="description" content="ALTITUDE — a calm, offline-first travel itinerary command center." />
+<title>ALTITUDE · Itinerary</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,500&family=Hanken+Grotesk:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="app">
+  <!-- Desktop sidebar (nav injected by app.js) -->
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <div class="main">
+    <!-- Top bar -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="logo mobile-logo">
+          <div class="mark"></div>
+          <div><b>ALTITUDE</b><small>Itinerary</small></div>
+        </div>
+        <div class="grow"></div>
+        <label class="search" aria-label="Search itinerary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input id="searchInput" type="search" placeholder="Search…" autocomplete="off" />
+        </label>
+        <button class="icon-btn" id="themeBtn" title="Toggle light/dark" aria-label="Toggle theme">◐</button>
+        <button class="btn primary sm" id="addBtn" title="Add">＋ Add</button>
+      </div>
+    </header>
+
+    <!-- View container -->
+    <main class="view-wrap" id="view" role="main"></main>
+  </div>
+</div>
+
+<!-- Bottom nav (mobile) injected by app.js -->
+<nav class="botnav" id="botnav" aria-label="Primary"></nav>
+
+<!-- Slide-over / bottom sheet -->
+<div class="scrim" id="scrim"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Editor"></section>
+
+<!-- Toasts -->
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+<!-- Hidden file input for JSON import -->
+<input type="file" id="fileInput" accept="application/json,.json" hidden />
+
+<script src="app.js"></script>
+</body>
+</html>
